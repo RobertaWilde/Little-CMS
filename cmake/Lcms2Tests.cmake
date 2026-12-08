@@ -85,6 +85,33 @@ function(lcms2_add_tests)
 
   add_test(NAME lcms2.testcms COMMAND "${_testbed_bin_dir}/testcms")
   set_tests_properties(lcms2.testcms PROPERTIES WORKING_DIRECTORY "${_testbed_bin_dir}")
+
+  # Batch ICC conversion table: edge cases + 1000 x 4K performance gate.
+  add_executable(testcms_batch
+    "${PROJECT_SOURCE_DIR}/testbed/testcms_batch.c"
+  )
+
+  target_include_directories(testcms_batch
+    PRIVATE
+      "${PROJECT_SOURCE_DIR}/include"
+      "${PROJECT_SOURCE_DIR}/src"
+      "${PROJECT_SOURCE_DIR}/testbed"
+  )
+
+  if(_lcms2_test_lib)
+    target_link_libraries(testcms_batch PRIVATE "${_lcms2_test_lib}")
+  endif()
+
+  set_target_properties(testcms_batch PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${_testbed_bin_dir}"
+  )
+  add_dependencies(testcms_batch lcms2_test_fixtures)
+
+  add_test(NAME lcms2.testcms_batch
+    COMMAND "${_testbed_bin_dir}/testcms_batch")
+  set_tests_properties(lcms2.testcms_batch PROPERTIES
+    WORKING_DIRECTORY "${_testbed_bin_dir}"
+    TIMEOUT 300)
 endfunction()
 
 

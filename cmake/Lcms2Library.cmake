@@ -28,6 +28,7 @@ function(_lcms2_collect_sources out_var)
     "${PROJECT_SOURCE_DIR}/src/cmsps2.c"
     "${PROJECT_SOURCE_DIR}/src/cmsopt.c"
     "${PROJECT_SOURCE_DIR}/src/cmshalf.c"
+    "${PROJECT_SOURCE_DIR}/src/cmsbatch.c"
     "${PROJECT_SOURCE_DIR}/src/lcms2_internal.h"
   )
   set(${out_var} "${_src}" PARENT_SCOPE)

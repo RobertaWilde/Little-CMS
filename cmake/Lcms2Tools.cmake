@@ -65,6 +65,13 @@ function(lcms2_add_tools)
   )
   set_property(TARGET psicc PROPERTY OUTPUT_NAME "psicc")
 
+  # Manifest driven ICC conversion table front-end (no common helpers).
+  _lcms2_add_tool(cmsbatch
+    SOURCES
+      "${PROJECT_SOURCE_DIR}/utils/cmsbatch/cmsbatch.c"
+  )
+  set_property(TARGET cmsbatch PROPERTY OUTPUT_NAME "cmsbatch")
+
   # Optional jpgicc (requires JPEG).
   if(LCMS2_BUILD_JPGICC)
     if(LCMS2_WITH_JPEG)

@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid73011",
+  "B": "/home/dev/feedback/uid73011",
+  "sha": "4a6c717cacfcf8cbcbbea665375daac42a8ff6a0",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "mm2",
+    "repo": "Little-CMS",
+    "sha": "4a6c717cacfcf8cbcbbea665375daac42a8ff6a0"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "Little-CMS",
+    "cloneUrl": "https://github.com/RobertaWilde/Little-CMS.git"
+  },
+  "at": "2026-12-07T23:00:32.700Z"
+}

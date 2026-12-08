@@ -4,6 +4,7 @@ if jpeg_dep.found()
 endif
 subdir('linkicc')
 subdir('psicc')
+subdir('cmsbatch')
 if tiff_dep.found()
   subdir('tificc')
 endif

@@ -20,7 +20,7 @@ if COND_THREADED
 endif
 
 # Directories containing Makefiles to 'make'
-SUBDIRS = src include utils/tificc utils/transicc utils/linkicc utils/jpgicc utils/psicc testbed $(USER_PLUGINS)
+SUBDIRS = src include utils/tificc utils/transicc utils/linkicc utils/jpgicc utils/psicc utils/cmsbatch testbed $(USER_PLUGINS)
 
 # Additional files to distribute
 EXTRA_DIST = AUTHORS LICENSE ChangeLog doc Projects include bin Lib plugins INSTALL README.md autogen.sh lcms2.pc.in fuzzers meson_options.txt Projects setup cmake CMakeLists.txt SECURITY.md

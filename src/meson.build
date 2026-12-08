@@ -1,5 +1,6 @@
 lcms2_srcs = files(
   'cmsalpha.c',
+  'cmsbatch.c',
   'cmscam02.c',
   'cmscgats.c',
   'cmscnvrt.c',

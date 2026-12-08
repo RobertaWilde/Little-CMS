@@ -146,7 +146,7 @@ am_liblcms2_la_OBJECTS = cmscnvrt.lo cmserr.lo cmsgamma.lo cmsgmt.lo \
 	cmssm.lo cmsmd5.lo cmsmtrx.lo cmspack.lo cmspcs.lo cmswtpnt.lo \
 	cmsxform.lo cmssamp.lo cmsnamed.lo cmscam02.lo cmsvirt.lo \
 	cmstypes.lo cmscgats.lo cmsps2.lo cmsopt.lo cmshalf.lo \
-	cmsalpha.lo
+	cmsalpha.lo cmsbatch.lo
 liblcms2_la_OBJECTS = $(am_liblcms2_la_OBJECTS)
 AM_V_lt = $(am__v_lt_@AM_V@)
 am__v_lt_ = $(am__v_lt_@AM_DEFAULT_V@)
@@ -171,19 +171,19 @@ DEFAULT_INCLUDES = -I.@am__isrc@
 depcomp = $(SHELL) $(top_srcdir)/depcomp
 am__maybe_remake_depfiles = depfiles
 am__depfiles_remade = ./$(DEPDIR)/cmsalpha.Plo \
-	./$(DEPDIR)/cmscam02.Plo ./$(DEPDIR)/cmscgats.Plo \
-	./$(DEPDIR)/cmscnvrt.Plo ./$(DEPDIR)/cmserr.Plo \
-	./$(DEPDIR)/cmsgamma.Plo ./$(DEPDIR)/cmsgmt.Plo \
-	./$(DEPDIR)/cmshalf.Plo ./$(DEPDIR)/cmsintrp.Plo \
-	./$(DEPDIR)/cmsio0.Plo ./$(DEPDIR)/cmsio1.Plo \
-	./$(DEPDIR)/cmslut.Plo ./$(DEPDIR)/cmsmd5.Plo \
-	./$(DEPDIR)/cmsmtrx.Plo ./$(DEPDIR)/cmsnamed.Plo \
-	./$(DEPDIR)/cmsopt.Plo ./$(DEPDIR)/cmspack.Plo \
-	./$(DEPDIR)/cmspcs.Plo ./$(DEPDIR)/cmsplugin.Plo \
-	./$(DEPDIR)/cmsps2.Plo ./$(DEPDIR)/cmssamp.Plo \
-	./$(DEPDIR)/cmssm.Plo ./$(DEPDIR)/cmstypes.Plo \
-	./$(DEPDIR)/cmsvirt.Plo ./$(DEPDIR)/cmswtpnt.Plo \
-	./$(DEPDIR)/cmsxform.Plo
+	./$(DEPDIR)/cmsbatch.Plo ./$(DEPDIR)/cmscam02.Plo \
+	./$(DEPDIR)/cmscgats.Plo ./$(DEPDIR)/cmscnvrt.Plo \
+	./$(DEPDIR)/cmserr.Plo ./$(DEPDIR)/cmsgamma.Plo \
+	./$(DEPDIR)/cmsgmt.Plo ./$(DEPDIR)/cmshalf.Plo \
+	./$(DEPDIR)/cmsintrp.Plo ./$(DEPDIR)/cmsio0.Plo \
+	./$(DEPDIR)/cmsio1.Plo ./$(DEPDIR)/cmslut.Plo \
+	./$(DEPDIR)/cmsmd5.Plo ./$(DEPDIR)/cmsmtrx.Plo \
+	./$(DEPDIR)/cmsnamed.Plo ./$(DEPDIR)/cmsopt.Plo \
+	./$(DEPDIR)/cmspack.Plo ./$(DEPDIR)/cmspcs.Plo \
+	./$(DEPDIR)/cmsplugin.Plo ./$(DEPDIR)/cmsps2.Plo \
+	./$(DEPDIR)/cmssamp.Plo ./$(DEPDIR)/cmssm.Plo \
+	./$(DEPDIR)/cmstypes.Plo ./$(DEPDIR)/cmsvirt.Plo \
+	./$(DEPDIR)/cmswtpnt.Plo ./$(DEPDIR)/cmsxform.Plo
 am__mv = mv -f
 COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
 	$(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
@@ -394,7 +394,7 @@ liblcms2_la_SOURCES = \
   cmscnvrt.c cmserr.c cmsgamma.c cmsgmt.c cmsintrp.c cmsio0.c cmsio1.c cmslut.c \
   cmsplugin.c cmssm.c cmsmd5.c cmsmtrx.c cmspack.c cmspcs.c cmswtpnt.c cmsxform.c \
   cmssamp.c cmsnamed.c cmscam02.c cmsvirt.c cmstypes.c cmscgats.c cmsps2.c cmsopt.c \
-  cmshalf.c cmsalpha.c lcms2_internal.h
+  cmshalf.c cmsalpha.c cmsbatch.c lcms2_internal.h
 
 all: all-am
 
@@ -473,6 +473,7 @@ distclean-compile:
 	-rm -f *.tab.c
 
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/cmsalpha.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/cmsbatch.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/cmscam02.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/cmscgats.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/cmscnvrt.Plo@am__quote@ # am--include-marker
@@ -664,6 +665,7 @@ clean-am: clean-generic clean-libLTLIBRARIES clean-libtool \
 
 distclean: distclean-am
 	-rm -f ./$(DEPDIR)/cmsalpha.Plo
+	-rm -f ./$(DEPDIR)/cmsbatch.Plo
 	-rm -f ./$(DEPDIR)/cmscam02.Plo
 	-rm -f ./$(DEPDIR)/cmscgats.Plo
 	-rm -f ./$(DEPDIR)/cmscnvrt.Plo
@@ -735,6 +737,7 @@ installcheck-am:
 
 maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/cmsalpha.Plo
+	-rm -f ./$(DEPDIR)/cmsbatch.Plo
 	-rm -f ./$(DEPDIR)/cmscam02.Plo
 	-rm -f ./$(DEPDIR)/cmscgats.Plo
 	-rm -f ./$(DEPDIR)/cmscnvrt.Plo

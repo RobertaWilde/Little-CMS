@@ -93,7 +93,7 @@ PRE_UNINSTALL = :
 POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
-check_PROGRAMS = testcms$(EXEEXT)
+check_PROGRAMS = testcms$(EXEEXT) testcms_batch$(EXEEXT)
 subdir = testbed
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/m4/ax_append_compile_flags.m4 \
@@ -122,6 +122,12 @@ am__v_lt_1 =
 testcms_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
 	$(LIBTOOLFLAGS) --mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) \
 	$(testcms_LDFLAGS) $(LDFLAGS) -o $@
+am_testcms_batch_OBJECTS = testcms_batch.$(OBJEXT)
+testcms_batch_OBJECTS = $(am_testcms_batch_OBJECTS)
+testcms_batch_DEPENDENCIES = $(top_builddir)/src/liblcms2.la
+testcms_batch_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
+	$(LIBTOOLFLAGS) --mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) \
+	$(testcms_batch_LDFLAGS) $(LDFLAGS) -o $@
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
 am__v_P_0 = false
@@ -138,7 +144,8 @@ DEFAULT_INCLUDES = -I.@am__isrc@
 depcomp = $(SHELL) $(top_srcdir)/depcomp
 am__maybe_remake_depfiles = depfiles
 am__depfiles_remade = ./$(DEPDIR)/testcms2.Po \
-	./$(DEPDIR)/testplugin.Po ./$(DEPDIR)/zoo_icc.Po
+	./$(DEPDIR)/testcms_batch.Po ./$(DEPDIR)/testplugin.Po \
+	./$(DEPDIR)/zoo_icc.Po
 am__mv = mv -f
 COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
 	$(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
@@ -158,8 +165,8 @@ AM_V_CCLD = $(am__v_CCLD_@AM_V@)
 am__v_CCLD_ = $(am__v_CCLD_@AM_DEFAULT_V@)
 am__v_CCLD_0 = @echo "  CCLD    " $@;
 am__v_CCLD_1 = 
-SOURCES = $(testcms_SOURCES)
-DIST_SOURCES = $(testcms_SOURCES)
+SOURCES = $(testcms_SOURCES) $(testcms_batch_SOURCES)
+DIST_SOURCES = $(testcms_SOURCES) $(testcms_batch_SOURCES)
 am__can_run_installinfo = \
   case $$AM_UPDATE_INFO_DIR in \
     n|no|NO) false;; \
@@ -345,6 +352,12 @@ AM_CPPFLAGS = -I$(top_builddir)/include -I$(top_srcdir)/include -I$(top_srcdir)/
 testcms_LDADD = $(top_builddir)/src/liblcms2.la 
 testcms_LDFLAGS = -static @LDFLAGS@
 testcms_SOURCES = testcms2.c testplugin.c zoo_icc.c testcms2.h
+
+# Batch ICC conversion table tests (public lcms2_batch API plus the
+# 1000 x 4K performance gate).
+testcms_batch_LDADD = $(top_builddir)/src/liblcms2.la
+testcms_batch_LDFLAGS = @LDFLAGS@
+testcms_batch_SOURCES = testcms_batch.c
 EXTRA_DIST = test1.icc bad.icc toosmall.icc test2.icc \
              test3.icc test4.icc \
              test5.icc ibm-t61.icc crayons.icc bad_mpe.icc 
@@ -391,6 +404,10 @@ testcms$(EXEEXT): $(testcms_OBJECTS) $(testcms_DEPENDENCIES) $(EXTRA_testcms_DEP
 	@rm -f testcms$(EXEEXT)
 	$(AM_V_CCLD)$(testcms_LINK) $(testcms_OBJECTS) $(testcms_LDADD) $(LIBS)
 
+testcms_batch$(EXEEXT): $(testcms_batch_OBJECTS) $(testcms_batch_DEPENDENCIES) $(EXTRA_testcms_batch_DEPENDENCIES) 
+	@rm -f testcms_batch$(EXEEXT)
+	$(AM_V_CCLD)$(testcms_batch_LINK) $(testcms_batch_OBJECTS) $(testcms_batch_LDADD) $(LIBS)
+
 mostlyclean-compile:
 	-rm -f *.$(OBJEXT)
 
@@ -398,6 +415,7 @@ distclean-compile:
 	-rm -f *.tab.c
 
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/testcms2.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/testcms_batch.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/testplugin.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/zoo_icc.Po@am__quote@ # am--include-marker
 
@@ -564,6 +582,7 @@ clean-am: clean-checkPROGRAMS clean-generic clean-libtool \
 
 distclean: distclean-am
 	-rm -f ./$(DEPDIR)/testcms2.Po
+	-rm -f ./$(DEPDIR)/testcms_batch.Po
 	-rm -f ./$(DEPDIR)/testplugin.Po
 	-rm -f ./$(DEPDIR)/zoo_icc.Po
 	-rm -f Makefile
@@ -612,6 +631,7 @@ installcheck-am:
 
 maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/testcms2.Po
+	-rm -f ./$(DEPDIR)/testcms_batch.Po
 	-rm -f ./$(DEPDIR)/testplugin.Po
 	-rm -f ./$(DEPDIR)/zoo_icc.Po
 	-rm -f Makefile
@@ -656,6 +676,7 @@ check:
 		cp $(top_srcdir)/testbed/*.ic? $(top_builddir)/testbed; \
 	fi
 	LD_LIBRARY_PATH=$(top_builddir)/src/.libs ./testcms
+	LD_LIBRARY_PATH=$(top_builddir)/src/.libs ./testcms_batch
 	if [ $(top_srcdir) != $(top_builddir) ]; then \
 		rm -f $(top_builddir)/testbed/*.ic?; \
 	fi

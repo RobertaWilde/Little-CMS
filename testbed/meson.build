@@ -29,3 +29,17 @@ test(
   workdir: meson.current_build_dir(),
   timeout: 600,
 )
+
+testcms_batch = executable(
+  'testcms_batch',
+  'testcms_batch.c',
+  dependencies: [liblcms2_dep, m_dep],
+  c_args: cargs,
+)
+
+test(
+  'testcms_batch',
+  testcms_batch,
+  workdir: meson.current_build_dir(),
+  timeout: 300,
+)

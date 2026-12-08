@@ -46,6 +46,9 @@ packages/
 /testbed/.libs/lt-testcms
 /testbed/.libs/testcms
 /testbed/testcms
+/testbed/testcms_batch
+/utils/cmsbatch/cmsbatch
+Makefile
 #Xcode
 libtool
 Build
